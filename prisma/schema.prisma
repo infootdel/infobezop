@@ -1,0 +1,61 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Прогресс ученика
+model StudentProgress {
+  id              String   @id @default(cuid())
+  studentId       String   @unique // Уникальный ID ученика (генерируется локально)
+  studentName     String?  // Имя ученика (опционально)
+  classId         String   // Класс (например "9а")
+  
+  // Очки и ранги
+  totalScore      Int      @default(0)
+  
+  // Пройденные материалы
+  completedScenarios String @default("")
+  completedQuizzes   String @default("")
+  readThreats        String @default("")
+  certificates       String @default("")
+  completedGames     String @default("") // JSON: { gameId: score }
+  hygieneItems       String @default("")
+  novelEndings       String @default("")
+  
+  // Финальное испытание
+  finalChallengeCompleted Boolean @default(false)
+  finalChallengeScore     Int     @default(0)
+  
+  // Метаданные
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  lastActiveAt    DateTime @default(now())
+}
+
+// Статистика по классу
+model ClassStats {
+  id              String   @id @default(cuid())
+  classId         String   @unique
+  totalStudents   Int      @default(0)
+  completedCount  Int      @default(0)
+  averageScore    Float    @default(0)
+  lastUpdated     DateTime @updatedAt
+}
+
+// Логи активности (для админа)
+model ActivityLog {
+  id          String   @id @default(cuid())
+  studentId   String
+  classId     String
+  action      String   // "login", "complete_game", "read_section", etc.
+  details     String   @default("") // JSON с деталями
+  score       Int      @default(0)
+  createdAt   DateTime @default(now())
+}
