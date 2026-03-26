@@ -2096,7 +2096,12 @@ function ChelyabinskContactsCard() {
           </div>
           <div className="flex items-center justify-between">
             <div>
-              <code className="text-xl font-bold text-red-600 bg-red-100 px-3 py-1 rounded-lg font-mono">*1593</code>
+              <a 
+                href="tel:*1593" 
+                className="text-xl font-bold text-red-600 bg-red-100 px-3 py-1 rounded-lg font-mono hover:bg-red-200 transition-colors cursor-pointer inline-block"
+              >
+                *1593
+              </a>
               <p className="text-xs text-red-600 mt-1">Бесплатно • Ежедневно 9:00-18:00</p>
             </div>
             <div className="text-right text-xs text-red-600">
@@ -2114,8 +2119,15 @@ function ChelyabinskContactsCard() {
             <div className="text-[10px] text-red-500">Круглосуточно</div>
           </div>
           <div className="text-right shrink-0">
-            <code className="text-xs bg-red-100 px-2 py-0.5 rounded font-mono text-red-700">8-800-2000-122</code>
-            <div className="text-[10px] text-red-500 mt-0.5">или 124</div>
+            <a 
+              href="tel:88002000122" 
+              className="text-xs bg-red-100 px-2 py-0.5 rounded font-mono text-red-700 hover:bg-red-200 transition-colors"
+            >
+              8-800-2000-122
+            </a>
+            <div className="text-[10px] text-red-500 mt-0.5">
+              или <a href="tel:124" className="hover:underline">124</a>
+            </div>
           </div>
         </div>
 
@@ -2126,7 +2138,9 @@ function ChelyabinskContactsCard() {
             <div className="text-xs font-medium">Полиция</div>
             <div className="text-[10px] text-muted-foreground">Экстренно</div>
           </div>
-          <code className="text-xs bg-primary/10 px-2 py-0.5 rounded font-mono shrink-0">102, 112</code>
+          <div className="text-xs bg-primary/10 px-2 py-0.5 rounded font-mono shrink-0">
+            <a href="tel:102" className="hover:underline">102</a>, <a href="tel:112" className="hover:underline">112</a>
+          </div>
         </div>
 
         {/* ЦБ РФ */}
@@ -2136,7 +2150,12 @@ function ChelyabinskContactsCard() {
             <div className="text-xs font-medium">ЦБ РФ (фишинг)</div>
             <div className="text-[10px] text-muted-foreground">Финансовое мошенничество</div>
           </div>
-          <code className="text-xs bg-primary/10 px-2 py-0.5 rounded font-mono shrink-0">8-800-300-30-00</code>
+          <a 
+            href="tel:88003003000" 
+            className="text-xs bg-primary/10 px-2 py-0.5 rounded font-mono shrink-0 hover:bg-primary/20 transition-colors"
+          >
+            8-800-300-30-00
+          </a>
         </div>
 
         {/* Прокуратура */}
@@ -2146,7 +2165,12 @@ function ChelyabinskContactsCard() {
             <div className="text-xs font-medium">Прокуратура ЧО</div>
             <div className="text-[10px] text-muted-foreground">Защита прав</div>
           </div>
-          <code className="text-xs bg-primary/10 px-2 py-0.5 rounded font-mono shrink-0">(351) 239-11-33</code>
+          <a 
+            href="tel:+73512391133" 
+            className="text-xs bg-primary/10 px-2 py-0.5 rounded font-mono shrink-0 hover:bg-primary/20 transition-colors"
+          >
+            (351) 239-11-33
+          </a>
         </div>
 
         {/* Управление информационной безопасности */}
@@ -2156,7 +2180,12 @@ function ChelyabinskContactsCard() {
             <span className="text-xs font-medium text-blue-700">Управление информационной безопасности</span>
           </div>
           <p className="text-xs text-blue-600">📍 ул. Советская, 65, Центральный район</p>
-          <code className="text-xs bg-blue-100 px-2 py-0.5 rounded font-mono text-blue-700">+7 (351) 264-07-11</code>
+          <a 
+            href="tel:+73512640711" 
+            className="text-xs bg-blue-100 px-2 py-0.5 rounded font-mono text-blue-700 hover:bg-blue-200 transition-colors inline-block mt-1"
+          >
+            +7 (351) 264-07-11
+          </a>
         </div>
       </CardContent>
     </Card>
@@ -4274,8 +4303,6 @@ export default function SecurityGuide() {
                 </button>
               </CardContent>
             </Card>
-            
-            <ChelyabinskContactsCard />
             
             {/* Сброс прогресса */}
             <TooltipProvider>
