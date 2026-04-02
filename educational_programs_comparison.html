@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обзор образовательных программ для ДОУ | Помаркова Е.Е.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Developer Card */
+        .developer-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .developer-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .developer-info h2 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 1.5em;
+        }
+
+        .developer-info p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .developer-info .university {
+            color: #764ba2;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease;
+        }
+
+        .main-nav-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .main-nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .main-nav-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* Program Cards Container */
+        .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .program-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .program-info {
+            margin-bottom: 15px;
+        }
+
+        .program-info p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .program-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        /* Comparison Tabs */
+        .comparison-tabs {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Pros and Cons */
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .pros-column, .cons-column {
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .pros-column {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+        }
+
+        .cons-column {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+        }
+
+        .pros-column h4, .cons-column h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .pros-column h4 {
+            color: #2f855a;
+        }
+
+        .cons-column h4 {
+            color: #c53030;
+        }
+
+        .pros-column ul, .cons-column ul {
+            list-style: none;
+        }
+
+        .pros-column li, .cons-column li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        .pros-column li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        .cons-column li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #f56565;
+            font-weight: bold;
+        }
+
+        /* Similarities and Differences */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .comparison-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .comparison-item h5 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .comparison-item p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        .difference-item {
+            background: #fffaf0;
+            border-left-color: #ed8936;
+        }
+
+        .difference-item h5 {
+            color: #dd6b20;
+        }
+
+        /* Chart Section */
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin-bottom: 30px;
+        }
+
+        .chart-title {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.4em;
+        }
+
+        .radar-chart {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .developer-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .programs-container {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        .footer p {
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Обзор образовательных программ для ДОУ</h1>
+            <p>Сравнительный анализ программ в соответствии с ФГОС ДО (актуально на 2026 год)</p>
+        </div>
+
+        <!-- Developer Card -->
+        <div class="developer-card">
+            <div class="developer-avatar">ПЕ</div>
+            <div class="developer-info">
+                <h2>Разработчик проекта</h2>
+                <p><strong>Помаркова Елизавета Евгеньевна</strong></p>
+                <p class="university">Студентка группы ОФ-418-196-4-1</p>
+                <p>Колледж ФГБОУ ВО «Южно-Уральский государственный гуманитарно-педагогический университет» (ЮУрГГПУ)</p>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+            <button class="main-nav-btn active" onclick="showSection('complex')">🎯 Комплексные программы</button>
+            <button class="main-nav-btn" onclick="showSection('aesthetic')">🎨 Художественно-эстетическое развитие</button>
+            <button class="main-nav-btn" onclick="showSection('cognitive')">🧠 Познавательное развитие</button>
+        </nav>
+
+        <!-- Complex Programs Section -->
+        <section id="complex" class="content-section active">
+            <div class="programs-container">
+                <div class="program-card">
+                    <span class="program-badge">Комплексная программа</span>
+                    <h3>«От рождения до школы»</h3>
+                    <div class="program-info">
+                        <p><strong>Авторы:</strong> Н.Е. Веракса, Т.С. Комарова, М.А. Васильева</p>
+                        <p><strong>Издательство:</strong> МОЗАИКА-СИНТЕЗ</p>
+                        <p><strong>Статус:</strong> Рекомендована ФИОКО, соответствует ФГОС ДО</p>
+                        <p><strong>Возраст:</strong> от 2 месяцев до 7 лет</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <span class="program-badge">Комплексная программа</span>
+                    <h3>«Детство»</h3>
+                    <div class="program-info">
+                        <p><strong>Авторы:</strong> Т.И. Бабаева, А.Г. Гогоберидзе, О.В. Солнцева</p>
+                        <p><strong>Издательство:</strong> ДЕТСТВО-ПРЕСС</p>
+                        <p><strong>Статус:</strong> Рекомендована ФИОКО, соответствует ФГОС ДО</p>
+                        <p><strong>Возраст:</strong> от 2 месяцев до 8 лет</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-tabs">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="showTab('complex', 'pros-cons')">✅ Плюсы и минусы</button>
+                    <button class="tab-btn" onclick="showTab('complex', 'similarities')">🔄 Сходства</button>
+                    <button class="tab-btn" onclick="showTab('complex', 'differences')">⚡ Различия</button>
+                    <button class="tab-btn" onclick="showTab('complex', 'chart')">📊 Диаграмма</button>
+                </div>
+
+                <!-- Pros and Cons -->
+                <div id="complex-pros-cons" class="tab-content active">
+                    <div class="pros-cons-grid">
+                        <div class="pros-column">
+                            <h4>«От рождения до школы» - Плюсы</h4>
+                            <ul>
+                                <li>Чёткая структурированность по возрастным группам</li>
+                                <li>Подробное методическое сопровождение</li>
+                                <li>Интегрированный подход к развитию детей</li>
+                                <li>Акцент на традиционные ценности российской культуры</li>
+                                <li>Хорошая преемственность между возрастными этапами</li>
+                                <li>Доступность материалов для педагогов</li>
+                                <li>Регулярные обновления согласно изменениям в ФГОС</li>
+                            </ul>
+                        </div>
+                        <div class="cons-column">
+                            <h4>«От рождения до школы» - Минусы</h4>
+                            <ul>
+                                <li>Меньше внимания индивидуализации обучения</li>
+                                <li>Жёсткая структура может ограничивать творчество педагога</li>
+                                <li>Требует значительной материальной базы</li>
+                                <li>Недостаточно цифровых ресурсов</li>
+                                <li>Сложность адаптации для инклюзивных групп</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pros-cons-grid" style="margin-top: 20px;">
+                        <div class="pros-column">
+                            <h4>«Детство» - Плюсы</h4>
+                            <ul>
+                                <li>Гибкость в планировании образовательного процесса</li>
+                                <li>Акцент на субъектную позицию ребёнка</li>
+                                <li>Развитие исследовательской деятельности</li>
+                                <li>Поддержка индивидуальных траекторий развития</li>
+                                <li>Современный подход к оценке результатов</li>
+                                <li>Широкие возможности для проектной деятельности</li>
+                                <li>Экологичность и гуманистическая направленность</li>
+                            </ul>
+                        </div>
+                        <div class="cons-column">
+                            <h4>«Детство» - Минусы</h4>
+                            <ul>
+                                <li>Требует высокой квалификации педагогов</li>
+                                <li>Меньше готовых конспектов занятий</li>
+                                <li>Сложность в документальном оформлении</li>
+                                <li>Необходимость дополнительной подготовки материалов</li>
+                                <li>Меньше структурированности для начинающих педагогов</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similarities -->
+                <div id="complex-similarities" class="tab-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h5>Соответствие ФГОС ДО</h5>
+                            <p>Обе программы полностью соответствуют требованиям Федерального государственного образовательного стандарта дошкольного образования</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Возрастной охват</h5>
+                            <p>Программы предназначены для детей раннего и дошкольного возраста (от 2 месяцев до 7-8 лет)</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Пятиобразовательные области</h5>
+                            <p>Реализуют все пять образовательных областей: социально-коммуникативное, познавательное, речевое, художественно-эстетическое, физическое развитие</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Игровая деятельность</h5>
+                            <p>В обеих программах игра признана ведущей деятельностью дошкольника</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Партнёрство с семьёй</h5>
+                            <p>Предусмотрено активное взаимодействие с родителями воспитанников</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Мониторинг развития</h5>
+                            <p>Включают систему оценки индивидуального развития детей</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Официальный статус</h5>
+                            <p>Обе программы рекомендованы ФИОКО для использования в ДОУ РФ</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Преемственность со школой</h5>
+                            <p>Обеспечивают подготовку детей к обучению в школе</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Differences -->
+                <div id="complex-differences" class="tab-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item difference-item">
+                            <h5>Подход к обучению</h5>
+                            <p><strong>«От рождения до школы»:</strong> Более традиционный, структурированный подход с чёткими планами</p>
+                            <p><strong>«Детство»:</strong> Гуманистический, личностно-ориентированный подход с акцентом на самостоятельность ребёнка</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Роль педагога</h5>
+                            <p><strong>«От рождения до школы»:</strong> Педагог как организатор и руководитель деятельности</p>
+                            <p><strong>«Детство»:</strong> Педагог как партнёр и фасилитатор детского развития</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Планирование</h5>
+                            <p><strong>«От рождения до школы»:</strong> Детальные тематические планы на каждый день</p>
+                            <p><strong>«Детство»:</strong> Гибкое планирование с возможностью корректировки по интересам детей</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Оценка результатов</h5>
+                            <p><strong>«От рождения до школы»:</strong> Чёткие критерии оценки по возрастам</p>
+                            <p><strong>«Детство»:</strong> Портфолио достижений, наблюдение за индивидуальным прогрессом</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Методическое обеспечение</h5>
+                            <p><strong>«От рождения до школы»:</strong> Обширная готовая методическая база, конспекты</p>
+                            <p><strong>«Детство»:</strong> Методические рекомендации, требующие творческой переработки</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Подготовка к школе</h5>
+                            <p><strong>«От рождения до школы»:</strong> Акцент на академических навыках (чтение, счёт, письмо)</p>
+                            <p><strong>«Детство»:</strong> Акцент на развитии учебных компетенций и мотивации к обучению</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div id="complex-chart" class="tab-content">
+                    <div class="chart-container">
+                        <h3 class="chart-title">Сравнительная диаграмма комплексных программ</h3>
+                        <div class="radar-chart">
+                            <canvas id="complexRadarChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #667eea;"></div>
+                                <span>«От рождения до школы»</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #764ba2;"></div>
+                                <span>«Детство»</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aesthetic Development Section -->
+        <section id="aesthetic" class="content-section">
+            <div class="programs-container">
+                <div class="program-card">
+                    <span class="program-badge">Парциальная программа</span>
+                    <h3>«Изобразительная деятельность и детство»</h3>
+                    <div class="program-info">
+                        <p><strong>Авторы:</strong> Т.С. Комарова, Н.П. Сакулина</p>
+                        <p><strong>Издательство:</strong> МОЗАИКА-СИНТЕЗ</p>
+                        <p><strong>Статус:</strong> Рекомендована ФИОКО, соответствует ФГОС ДО</p>
+                        <p><strong>Направление:</strong> Художественно-эстетическое развитие (изобразительная деятельность)</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <span class="program-badge">Парциальная программа</span>
+                    <h3>«Цветные ладошки»</h3>
+                    <div class="program-info">
+                        <p><strong>Авторы:</strong> И.А. Лыкова</p>
+                        <p><strong>Издательство:</strong> КАРАПУЗ</p>
+                        <p><strong>Статус:</strong> Рекомендована ФИОКО, соответствует ФГОС ДО</p>
+                        <p><strong>Направление:</strong> Художественно-эстетическое развитие (изодеятельность)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-tabs">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="showTab('aesthetic', 'pros-cons')">✅ Плюсы и минусы</button>
+                    <button class="tab-btn" onclick="showTab('aesthetic', 'similarities')">🔄 Сходства</button>
+                    <button class="tab-btn" onclick="showTab('aesthetic', 'differences')">⚡ Различия</button>
+                    <button class="tab-btn" onclick="showTab('aesthetic', 'chart')">📊 Диаграмма</button>
+                </div>
+
+                <!-- Pros and Cons -->
+                <div id="aesthetic-pros-cons" class="tab-content active">
+                    <div class="pros-cons-grid">
+                        <div class="pros-column">
+                            <h4>«Изобразительная деятельность и детство» - Плюсы</h4>
+                            <ul>
+                                <li>Научно обоснованная методика обучения изобразительной деятельности</li>
+                                <li>Поэтапное формирование навыков рисования, лепки, аппликации</li>
+                                <li>Учёт возрастных особенностей детского изобразительного творчества</li>
+                                <li>Интеграция с другими образовательными областями</li>
+                                <li>Подробные методические рекомендации для педагогов</li>
+                                <li>Система диагностики художественных способностей</li>
+                                <li>Акцент на развитии эстетического восприятия</li>
+                            </ul>
+                        </div>
+                        <div class="cons-column">
+                            <h4>«Изобразительная деятельность и детство» - Минусы</h4>
+                            <ul>
+                                <li>Требует специальных материалов и оборудования</li>
+                                <li>Меньше внимания современным техникам и материалам</li>
+                                <li>Недостаточно цифровых ресурсов</li>
+                                <li>Сложность реализации в группах с большим количеством детей</li>
+                                <li>Требует специальной подготовки педагогов</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pros-cons-grid" style="margin-top: 20px;">
+                        <div class="pros-column">
+                            <h4>«Цветные ладошки» - Плюсы</h4>
+                            <ul>
+                                <li>Яркая, привлекательная для детей подача материала</li>
+                                <li>Разнообразие техник и материалов для творчества</li>
+                                <li>Игровой характер занятий</li>
+                                <li>Развитие мелкой моторики через художественную деятельность</li>
+                                <li>Возможность интеграции с литературой и музыкой</li>
+                                <li>Доступность для педагогов разного уровня подготовки</li>
+                                <li>Акцент на эмоциональном восприятии искусства</li>
+                            </ul>
+                        </div>
+                        <div class="cons-column">
+                            <h4>«Цветные ладошки» - Минусы</h4>
+                            <ul>
+                                <li>Меньше системности в формировании навыков</li>
+                                <li>Требует значительных затрат на материалы</li>
+                                <li>Недостаточно чётких критериев оценки результатов</li>
+                                <li>Сложность документирования образовательного процесса</li>
+                                <li>Меньше внимания теории изобразительного искусства</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similarities -->
+                <div id="aesthetic-similarities" class="tab-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h5>Целевое направление</h5>
+                            <p>Обе программы направлены на художественно-эстетическое развитие детей дошкольного возраста через изобразительную деятельность</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Соответствие ФГОС ДО</h5>
+                            <p>Программы соответствуют требованиям ФГОС ДО в части художественно-эстетического развития</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Виды деятельности</h5>
+                            <p>Включают рисование, лепку, аппликацию, конструирование, художественный труд</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Развитие творчества</h5>
+                            <p>Обе программы способствуют развитию творческих способностей и воображения детей</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Возрастной подход</h5>
+                            <p>Предусмотрено постепенное усложнение задач от младшего к старшему дошкольному возрасту</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Материалы и техники</h5>
+                            <p>Используются разнообразные материалы: краски, карандаши, пластилин, бумага, природные материалы</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Связь с искусством</h5>
+                            <p>Обе программы включают ознакомление детей с произведениями искусства</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Выставочная деятельность</h5>
+                            <p>Предусмотрена организация выставок детских работ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Differences -->
+                <div id="aesthetic-differences" class="tab-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item difference-item">
+                            <h5>Методологический подход</h5>
+                            <p><strong>«Изобразительная деятельность и детство»:</strong> Академический подход с чёткой системой формирования навыков</p>
+                            <p><strong>«Цветные ладошки»:</strong> Творческо-игровой подход с акцентом на самовыражение</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Структура занятий</h5>
+                            <p><strong>«Изобразительная деятельность и детство»:</strong> Классическая структура с обучающим компонентом</p>
+                            <p><strong>«Цветные ладошки»:</strong> Свободная структура с элементами игры и эксперимента</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Оценка результатов</h5>
+                            <p><strong>«Изобразительная деятельность и детство»:</strong> Критериальная оценка сформированности навыков</p>
+                            <p><strong>«Цветные ладошки»:</strong> Оценка эмоциональной выразительности и оригинальности работ</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Роль педагога</h5>
+                            <p><strong>«Изобразительная деятельность и детство»:</strong> Педагог как учитель и наставник</p>
+                            <p><strong>«Цветные ладошки»:</strong> Педагог как организатор творческой среды</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Техники и материалы</h5>
+                            <p><strong>«Изобразительная деятельность и детство»:</strong> Традиционные техники с постепенным усложнением</p>
+                            <p><strong>«Цветные ладошки»:</strong> Нетрадиционные техники, эксперименты с материалами</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Интеграция</h5>
+                            <p><strong>«Изобразительная деятельность и детство»:</strong> Интеграция с познавательным развитием</p>
+                            <p><strong>«Цветные ладошки»:</strong> Интеграция с музыкальным и литературным развитием</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div id="aesthetic-chart" class="tab-content">
+                    <div class="chart-container">
+                        <h3 class="chart-title">Сравнительная диаграмма программ художественно-эстетического развития</h3>
+                        <div class="radar-chart">
+                            <canvas id="aestheticRadarChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #667eea;"></div>
+                                <span>«Изобразительная деятельность и детство»</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #764ba2;"></div>
+                                <span>«Цветные ладошки»</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cognitive Development Section -->
+        <section id="cognitive" class="content-section">
+            <div class="programs-container">
+                <div class="program-card">
+                    <span class="program-badge">Парциальная программа</span>
+                    <h3>«Математические ступеньки»</h3>
+                    <div class="program-info">
+                        <p><strong>Авторы:</strong> Е.В. Колесникова</p>
+                        <p><strong>Издательство:</strong> ТЦ СФЕРА</p>
+                        <p><strong>Статус:</strong> Рекомендована ФИОКО, соответствует ФГОС ДО</p>
+                        <p><strong>Направление:</strong> Познавательное развитие (ФЭМП)</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <span class="program-badge">Парциальная программа (ФЭМП)</span>
+                    <h3>«Радуга чисел»</h3>
+                    <div class="program-info">
+                        <p><strong>Авторы:</strong> И.А. Помараева, О.В. Дыбина</p>
+                        <p><strong>Издательство:</strong> МОЗАИКА-СИНТЕЗ</p>
+                        <p><strong>Статус:</strong> Рекомендована ФИОКО, соответствует ФГОС ДО</p>
+                        <p><strong>Направление:</strong> Познавательное развитие (ФЭМП)</p>
+                        <p><strong>Возраст:</strong> от 4 до 7 лет</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-tabs">
+                <div class="tabs-nav">
+                    <button class="tab-btn active" onclick="showTab('cognitive', 'pros-cons')">✅ Плюсы и минусы</button>
+                    <button class="tab-btn" onclick="showTab('cognitive', 'similarities')">🔄 Сходства</button>
+                    <button class="tab-btn" onclick="showTab('cognitive', 'differences')">⚡ Различия</button>
+                    <button class="tab-btn" onclick="showTab('cognitive', 'chart')">📊 Диаграмма</button>
+                </div>
+
+                <!-- Pros and Cons -->
+                <div id="cognitive-pros-cons" class="tab-content active">
+                    <div class="pros-cons-grid">
+                        <div class="pros-column">
+                            <h4>«Математические ступеньки» - Плюсы</h4>
+                            <ul>
+                                <li>Систематическое формирование элементарных математических представлений</li>
+                                <li>Поэтапное усложнение материала от простого к сложному</li>
+                                <li>Игровые методы обучения, интересные детям</li>
+                                <li>Разработка дидактических материалов и пособий</li>
+                                <li>Учёт индивидуальных особенностей детей</li>
+                                <li>Подготовка к математическому обучению в школе</li>
+                                <li>Развитие логического мышления и пространственных представлений</li>
+                            </ul>
+                        </div>
+                        <div class="cons-column">
+                            <h4>«Математические ступеньки» - Минусы</h4>
+                            <ul>
+                                <li>Требует регулярных занятий по расписанию</li>
+                                <li>Необходимость специального дидактического материала</li>
+                                <li>Риск формализации математического развития</li>
+                                <li>Меньше внимания практическому применению математики</li>
+                                <li>Сложность для детей с низким уровнем подготовки</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pros-cons-grid" style="margin-top: 20px;">
+                        <div class="pros-column">
+                            <h4>«Радуга чисел» - Плюсы</h4>
+                            <ul>
+                                <li>Инновационный подход к формированию математических представлений</li>
+                                <li>Интеграция математического развития с игровой деятельностью</li>
+                                <li>Яркое наглядное оформление материалов для детей</li>
+                                <li>Вариативность заданий для разных уровней подготовки</li>
+                                <li>Развитие математической речи и коммуникативных навыков</li>
+                                <li>Поддержка индивидуального темпа освоения материала</li>
+                                <li>Современные методы оценки результатов обучения</li>
+                            </ul>
+                        </div>
+                        <div class="cons-column">
+                            <h4>«Радуга чисел» - Минусы</h4>
+                            <ul>
+                                <li>Требует значительной подготовки педагога к занятиям</li>
+                                <li>Необходимость приобретения комплекта ярких наглядных пособий</li>
+                                <li>Меньшая проработанность системы повторения материала</li>
+                                <li>Ограниченное количество методических рекомендаций</li>
+                                <li>Сложность адаптации для детей с ОВЗ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similarities -->
+                <div id="cognitive-similarities" class="tab-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item">
+                            <h5>Познавательное развитие</h5>
+                            <p>Обе программы направлены на познавательное развитие детей дошкольного возраста в соответствии с ФГОС ДО</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Развитие мышления</h5>
+                            <p>Способствуют развитию логического мышления, внимания, памяти, воображения</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Исследовательская деятельность</h5>
+                            <p>Включают элементы исследования, наблюдения, экспериментирования</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Игровой подход</h5>
+                            <p>Используют игровые методы и приёмы в обучении детей</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Возрастная адресованность</h5>
+                            <p>Предназначены для детей дошкольного возраста с учётом возрастных особенностей</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Подготовка к школе</h5>
+                            <p>Обеспечивают подготовку детей к дальнейшему обучению в школе</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Методическое сопровождение</h5>
+                            <p>Имеют подробное методическое обеспечение для педагогов</p>
+                        </div>
+                        <div class="comparison-item">
+                            <h5>Диагностика результатов</h5>
+                            <p>Предусматривают систему оценки познавательного развития детей</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Differences -->
+                <div id="cognitive-differences" class="tab-content">
+                    <div class="comparison-grid">
+                        <div class="comparison-item difference-item">
+                            <h5>Авторский подход</h5>
+                            <p><strong>«Математические ступеньки»:</strong> Классический систематический подход с чёткой последовательностью тем</p>
+                            <p><strong>«Радуга чисел»:</strong> Инновационный подход с интеграцией математики в игровую деятельность</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Структура занятий</h5>
+                            <p><strong>«Математические ступеньки»:</strong> Традиционные структурированные занятия по расписанию</p>
+                            <p><strong>«Радуга чисел»:</strong> Гибкая структура, возможность варьирования тематики занятий</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Наглядные материалы</h5>
+                            <p><strong>«Математические ступеньки»:</strong> Стандартные дидактические пособия, счётный материал</p>
+                            <p><strong>«Радуга чисел»:</strong> Яркие красочные пособия с использованием цветовой дифференциации</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Темп освоения</h5>
+                            <p><strong>«Математические ступеньки»:</strong> Единый темп для всей группы с возможностью индивидуальной работы</p>
+                            <p><strong>«Радуга чисел»:</strong> Поддержка индивидуального темпа освоения материала каждым ребёнком</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Оценка результатов</h5>
+                            <p><strong>«Математические ступеньки»:</strong> Традиционная диагностика усвоения навыков и умений</p>
+                            <p><strong>«Радуга чисел»:</strong> Современные методы оценки с акцентом на прогресс ребёнка</p>
+                        </div>
+                        <div class="comparison-item difference-item">
+                            <h5>Методическая база</h5>
+                            <p><strong>«Математические ступеньки»:</strong> Обширная методическая база, многолетний опыт применения</p>
+                            <p><strong>«Радуга чисел»:</strong> Современная методика с меньшим количеством рекомендаций для педагогов</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div id="cognitive-chart" class="tab-content">
+                    <div class="chart-container">
+                        <h3 class="chart-title">Сравнительная диаграмма программ познавательного развития</h3>
+                        <div class="radar-chart">
+                            <canvas id="cognitiveRadarChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #667eea;"></div>
+                                <span>«Математические ступеньки»</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #764ba2;"></div>
+                                <span>«Радуга чисел»</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Помаркова Елизавета Евгеньевна | Студентка группы ОФ-418-196-4-1</p>
+            <p>Колледж ФГБОУ ВО «Южно-Уральский государственный гуманитарно-педагогический университет»</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Все программы соответствуют ФГОС ДО и рекомендованы для использования в ДОУ РФ</p>
+        </div>
+    </div>
+
+    <script>
+        // Show main section
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.main-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Reset tabs to first tab
+            const firstTab = document.querySelector(`#${sectionId} .tab-btn`);
+            if (firstTab) {
+                firstTab.click();
+            }
+        }
+
+        // Show tab content
+        function showTab(sectionId, tabName) {
+            // Hide all tabs in this section
+            document.querySelectorAll(`#${sectionId} .tab-content`).forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons in this section
+            document.querySelectorAll(`#${sectionId} .tab-btn`).forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${sectionId}-${tabName}`).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Draw chart if chart tab is selected
+            if (tabName === 'chart') {
+                setTimeout(() => drawChart(sectionId), 100);
+            }
+        }
+
+        // Draw radar charts with interactivity
+        let currentChartInfo = null;
+        
+        function drawChart(sectionId) {
+            const canvasId = `${sectionId}RadarChart`;
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = 500;
+            canvas.height = 500;
+            
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 180;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Chart data for each section
+            const chartData = {
+                complex: {
+                    labels: ['Структурированность', 'Гибкость', 'Методическая поддержка', 'Индивидуальный подход', 'Подготовка к школе'],
+                    program1: [9, 6, 9, 6, 8],
+                    program2: [7, 9, 7, 9, 8],
+                    program1Name: '«От рождения до школы»',
+                    program2Name: '«Детство»'
+                },
+                aesthetic: {
+                    labels: ['Системность', 'Творчество', 'Материалы', 'Доступность', 'Диагностика'],
+                    program1: [9, 7, 7, 7, 8],
+                    program2: [6, 9, 8, 8, 6],
+                    program1Name: '«Изобразительная деятельность и детство»',
+                    program2Name: '«Цветные ладошки»'
+                },
+                cognitive: {
+                    labels: ['Систематичность', 'Наглядность', 'Индивидуализация', 'Методика', 'Игровой подход'],
+                    program1: [9, 7, 6, 8, 7],
+                    program2: [7, 9, 9, 6, 9],
+                    program1Name: '«Математические ступеньки»',
+                    program2Name: '«Радуга чисел»'
+                }
+            };
+            
+            const data = chartData[sectionId];
+            if (!data) return;
+            
+            const numAxes = data.labels.length;
+            const angleStep = (Math.PI * 2) / numAxes;
+            
+            // Store points for interaction
+            const points1 = [];
+            const points2 = [];
+            
+            // Draw grid circles
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                const r = (radius / 5) * i;
+                ctx.beginPath();
+                for (let j = 0; j <= numAxes; j++) {
+                    const angle = j * angleStep - Math.PI / 2;
+                    const x = centerX + r * Math.cos(angle);
+                    const y = centerY + r * Math.sin(angle);
+                    if (j === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            for (let i = 0; i < numAxes; i++) {
+                const angle = i * angleStep - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.stroke();
+                
+                // Draw labels
+                const labelX = centerX + (radius + 30) * Math.cos(angle);
+                const labelY = centerY + (radius + 30) * Math.sin(angle);
+                ctx.fillStyle = '#667eea';
+                ctx.font = 'bold 12px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(data.labels[i], labelX, labelY);
+            }
+            
+            // Draw program 1 (blue)
+            ctx.beginPath();
+            for (let i = 0; i < numAxes; i++) {
+                const angle = i * angleStep - Math.PI / 2;
+                const value = data.program1[i];
+                const r = (radius / 10) * value;
+                const x = centerX + r * Math.cos(angle);
+                const y = centerY + r * Math.sin(angle);
+                points1.push({ x, y, value, label: data.labels[i] });
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(102, 126, 234, 0.3)';
+            ctx.fill();
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Draw program 2 (purple)
+            ctx.beginPath();
+            for (let i = 0; i < numAxes; i++) {
+                const angle = i * angleStep - Math.PI / 2;
+                const value = data.program2[i];
+                const r = (radius / 10) * value;
+                const x = centerX + r * Math.cos(angle);
+                const y = centerY + r * Math.sin(angle);
+                points2.push({ x, y, value, label: data.labels[i] });
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(118, 75, 162, 0.3)';
+            ctx.fill();
+            ctx.strokeStyle = '#764ba2';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Draw points
+            for (let i = 0; i < numAxes; i++) {
+                // Program 1 points
+                const p1 = points1[i];
+                ctx.beginPath();
+                ctx.arc(p1.x, p1.y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#667eea';
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Program 2 points
+                const p2 = points2[i];
+                ctx.beginPath();
+                ctx.arc(p2.x, p2.y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#764ba2';
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            
+            // Store data for interaction
+            canvas.chartData = { points1, points2, data, centerX, centerY };
+            
+            // Add mouse move event for tooltips
+            canvas.onmousemove = function(e) {
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = e.clientX - rect.left;
+                const mouseY = e.clientY - rect.top;
+                
+                // Clear previous tooltip
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                redrawChart(ctx, canvas.chartData, numAxes, angleStep, centerX, centerY, radius, data);
+                
+                // Check if mouse is near any point
+                let hoveredPoint = null;
+                let hoveredProgram = null;
+                
+                for (let i = 0; i < points1.length; i++) {
+                    const dx1 = mouseX - points1[i].x;
+                    const dy1 = mouseY - points1[i].y;
+                    if (Math.sqrt(dx1 * dx1 + dy1 * dy1) < 15) {
+                        hoveredPoint = points1[i];
+                        hoveredProgram = 1;
+                        break;
+                    }
+                    const dx2 = mouseX - points2[i].x;
+                    const dy2 = mouseY - points2[i].y;
+                    if (Math.sqrt(dx2 * dx2 + dy2 * dy2) < 15) {
+                        hoveredPoint = points2[i];
+                        hoveredProgram = 2;
+                        break;
+                    }
+                }
+                
+                if (hoveredPoint) {
+                    // Draw tooltip
+                    const tooltipText = hoveredProgram === 1 ? data.program1Name : data.program2Name;
+                    const valueText = `Значение: ${hoveredPoint.value}/10`;
+                    const labelText = `Критерий: ${hoveredPoint.label}`;
+                    
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+                    ctx.fillRect(hoveredPoint.x + 15, hoveredPoint.y - 35, 220, 70);
+                    
+                    ctx.fillStyle = 'white';
+                    ctx.font = 'bold 13px Segoe UI';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(tooltipText, hoveredPoint.x + 20, hoveredPoint.y - 18);
+                    
+                    ctx.font = '12px Segoe UI';
+                    ctx.fillText(valueText, hoveredPoint.x + 20, hoveredPoint.y);
+                    ctx.fillText(labelText, hoveredPoint.x + 20, hoveredPoint.y + 18);
+                    
+                    canvas.style.cursor = 'pointer';
+                } else {
+                    canvas.style.cursor = 'default';
+                }
+            };
+            
+            canvas.onmouseleave = function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                redrawChart(ctx, canvas.chartData, numAxes, angleStep, centerX, centerY, radius, data);
+                canvas.style.cursor = 'default';
+            };
+        }
+        
+        function redrawChart(ctx, chartData, numAxes, angleStep, centerX, centerY, radius, data) {
+            const points1 = chartData.points1;
+            const points2 = chartData.points2;
+            
+            // Draw grid circles
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                const r = (radius / 5) * i;
+                ctx.beginPath();
+                for (let j = 0; j <= numAxes; j++) {
+                    const angle = j * angleStep - Math.PI / 2;
+                    const x = centerX + r * Math.cos(angle);
+                    const y = centerY + r * Math.sin(angle);
+                    if (j === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+            
+            // Draw axes
+            for (let i = 0; i < numAxes; i++) {
+                const angle = i * angleStep - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.stroke();
+            }
+            
+            // Draw program 1 polygon
+            ctx.beginPath();
+            for (let i = 0; i < numAxes; i++) {
+                if (i === 0) ctx.moveTo(points1[i].x, points1[i].y);
+                else ctx.lineTo(points1[i].x, points1[i].y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(102, 126, 234, 0.3)';
+            ctx.fill();
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Draw program 2 polygon
+            ctx.beginPath();
+            for (let i = 0; i < numAxes; i++) {
+                if (i === 0) ctx.moveTo(points2[i].x, points2[i].y);
+                else ctx.lineTo(points2[i].x, points2[i].y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(118, 75, 162, 0.3)';
+            ctx.fill();
+            ctx.strokeStyle = '#764ba2';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Draw points
+            for (let i = 0; i < numAxes; i++) {
+                ctx.beginPath();
+                ctx.arc(points1[i].x, points1[i].y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#667eea';
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.arc(points2[i].x, points2[i].y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#764ba2';
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+        }
+
+        // Initialize first chart on load
+        window.addEventListener('load', () => {
+            // Don't auto-draw charts, wait for user to click
+        });
+    </script>
+</body>
+</html>
